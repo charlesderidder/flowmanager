@@ -1,0 +1,34 @@
+{
+  "title": {
+    "nl": "Een Flow Manager-back-up is afgerond",
+    "en": "A Flow Manager backup completed",
+    "de": "Eine Flow Manager-Sicherung wurde beendet",
+    "fr": "Une sauvegarde Flow Manager s’est terminée"
+  },
+  "hint": {
+    "nl": "Wordt ook gestart als één van de back-upbestemmingen is mislukt; gebruik de tag ‘Alle doelen geslaagd’.",
+    "en": "Also triggers when one or more destinations failed; use the ‘All destinations succeeded’ token.",
+    "de": "Wird auch ausgelöst, wenn ein Ziel fehlgeschlagen ist; verwende den Token „Alle Ziele erfolgreich“.",
+    "fr": "Se déclenche aussi si une destination échoue ; utilisez l’étiquette « Toutes les destinations ont réussi »."
+  },
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {"nl": "Bestandsnaam", "en": "Filename", "de": "Dateiname", "fr": "Nom du fichier"},
+      "example": {"nl": "flow-manager.zip", "en": "flow-manager.zip", "de": "flow-manager.zip", "fr": "flow-manager.zip"}
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "title": {"nl": "Grootte in bytes", "en": "Size in bytes", "de": "Größe in Byte", "fr": "Taille en octets"},
+      "example": 102400
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "title": {"nl": "Alle doelen geslaagd", "en": "All destinations succeeded", "de": "Alle Ziele erfolgreich", "fr": "Toutes les destinations ont réussi"},
+      "example": true
+    }
+  ]
+}

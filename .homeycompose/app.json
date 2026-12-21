@@ -1,6 +1,6 @@
 {
   "id": "dev.charlesderidder.flowmanager",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": [
@@ -13,10 +13,10 @@
     "fr": "Flow Manager"
   },
   "description": {
-    "en": "Back up, compare and restore your Flows and Advanced Flows.",
-    "nl": "Bewaar, vergelijk en herstel je Flows en Advanced Flows.",
-    "de": "Sichern, vergleichen und wiederherstellen Ihrer Flows und Advanced Flows.",
-    "fr": "Sauvegardez, comparez et restaurez vos Flows et Advanced Flows."
+    "en": "Your Flows, safely in hand.",
+    "nl": "Je Flows altijd binnen handbereik.",
+    "de": "Ihre Flows sicher im Griff.",
+    "fr": "Gardez vos Flows en sécurité."
   },
   "category": [
     "tools"
@@ -28,6 +28,12 @@
   "author": {
     "name": "Charles de Ridder"
   },
+  "source": "https://github.com/charlesderidder/flowmanager",
+  "bugs": {
+    "url": "https://github.com/charlesderidder/flowmanager/issues"
+  },
+  "support": "https://github.com/charlesderidder/flowmanager/issues",
+  "homepage": "https://github.com/charlesderidder/flowmanager",
   "images": {
     "large": "/assets/images/large.png",
     "small": "/assets/images/small.png",

@@ -46,3 +46,11 @@ No flows on your Homey were modified by these tests. The original source was rev
 - Official Homey CLI publish-level validation passed; the generated .homeybuild retains the local tarball and a clean npm ci there resolved the adapter and returned a clean audit, too.
 - Updated compatibility to Homey firmware >=12.9.0 and Node.js >=22 in accordance with official Homey SDK requirements: https://apps.developer.homey.app/upgrade-guides/node-22. No changes to app identity, archive format or prior features.
 - Actual Pro/SHS live testing, independent security review and final App Store approval remain necessary. None of the user's live Flows have been modified.
+
+## 1.1.1 – dependency audit hardening (21 December 2026)
+
+- Full `npm audit`: 0 vulnerabilities, including development dependencies.
+- The current Homey CLI remains 4.6.6; the audit's suggested forced downgrade to Homey 3.7.1 was not applied.
+- Compatible overrides pin `got` 11.8.6, `sharp` 0.35.6, `tmp` 0.2.7 and `uuid` 11.1.1.
+- `npm test`, `npm run check` and publish-level Homey validation pass with the overrides. A real PNG metadata smoke test passed with the overridden `sharp` build.
+- `.homeybuild` remains limited to 45 app files; Homey CLI and its development dependencies are not packaged.

@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "dev.charlesderidder.flowmanager",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": [
@@ -14,10 +14,10 @@
     "fr": "Flow Manager"
   },
   "description": {
-    "en": "Back up, compare and restore your Flows and Advanced Flows.",
-    "nl": "Bewaar, vergelijk en herstel je Flows en Advanced Flows.",
-    "de": "Sichern, vergleichen und wiederherstellen Ihrer Flows und Advanced Flows.",
-    "fr": "Sauvegardez, comparez et restaurez vos Flows et Advanced Flows."
+    "en": "Your Flows, safely in hand.",
+    "nl": "Je Flows altijd binnen handbereik.",
+    "de": "Ihre Flows sicher im Griff.",
+    "fr": "Gardez vos Flows en sécurité."
   },
   "category": [
     "tools"
@@ -29,6 +29,12 @@
   "author": {
     "name": "Charles de Ridder"
   },
+  "source": "https://github.com/charlesderidder/flowmanager",
+  "bugs": {
+    "url": "https://github.com/charlesderidder/flowmanager/issues"
+  },
+  "support": "https://github.com/charlesderidder/flowmanager/issues",
+  "homepage": "https://github.com/charlesderidder/flowmanager",
   "images": {
     "large": "/assets/images/large.png",
     "small": "/assets/images/small.png",
@@ -51,5 +57,183 @@
       "method": "POST",
       "path": "/manage"
     }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "nl": "Eén of meer doelen van een Flow Manager-back-up zijn mislukt",
+          "en": "One or more Flow Manager backup destinations failed",
+          "de": "Mindestens ein Ziel der Flow Manager-Sicherung ist fehlgeschlagen",
+          "fr": "Une ou plusieurs destinations de sauvegarde Flow Manager ont échoué"
+        },
+        "tokens": [
+          {
+            "name": "message",
+            "type": "string",
+            "title": {
+              "nl": "Foutmelding",
+              "en": "Error",
+              "de": "Fehler",
+              "fr": "Erreur"
+            },
+            "example": {
+              "nl": "NAS niet bereikbaar",
+              "en": "NAS unavailable",
+              "de": "NAS nicht erreichbar",
+              "fr": "NAS indisponible"
+            }
+          }
+        ],
+        "id": "backup_failed"
+      },
+      {
+        "title": {
+          "nl": "Een Flow Manager-back-up is afgerond",
+          "en": "A Flow Manager backup completed",
+          "de": "Eine Flow Manager-Sicherung wurde beendet",
+          "fr": "Une sauvegarde Flow Manager s’est terminée"
+        },
+        "hint": {
+          "nl": "Wordt ook gestart als één van de back-upbestemmingen is mislukt; gebruik de tag ‘Alle doelen geslaagd’.",
+          "en": "Also triggers when one or more destinations failed; use the ‘All destinations succeeded’ token.",
+          "de": "Wird auch ausgelöst, wenn ein Ziel fehlgeschlagen ist; verwende den Token „Alle Ziele erfolgreich“.",
+          "fr": "Se déclenche aussi si une destination échoue ; utilisez l’étiquette « Toutes les destinations ont réussi »."
+        },
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "nl": "Bestandsnaam",
+              "en": "Filename",
+              "de": "Dateiname",
+              "fr": "Nom du fichier"
+            },
+            "example": {
+              "nl": "flow-manager.zip",
+              "en": "flow-manager.zip",
+              "de": "flow-manager.zip",
+              "fr": "flow-manager.zip"
+            }
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "title": {
+              "nl": "Grootte in bytes",
+              "en": "Size in bytes",
+              "de": "Größe in Byte",
+              "fr": "Taille en octets"
+            },
+            "example": 102400
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "title": {
+              "nl": "Alle doelen geslaagd",
+              "en": "All destinations succeeded",
+              "de": "Alle Ziele erfolgreich",
+              "fr": "Toutes les destinations ont réussi"
+            },
+            "example": true
+          }
+        ],
+        "id": "backup_finished"
+      },
+      {
+        "title": {
+          "nl": "Flow Manager vond nieuwe fouten of waarschuwingen",
+          "en": "Flow Manager found new errors or warnings",
+          "de": "Flow Manager hat neue Fehler oder Warnungen gefunden",
+          "fr": "Flow Manager a trouvé de nouvelles erreurs ou avertissements"
+        },
+        "tokens": [
+          {
+            "name": "count",
+            "type": "number",
+            "title": {
+              "nl": "Aantal",
+              "en": "Count",
+              "de": "Anzahl",
+              "fr": "Nombre"
+            },
+            "example": 2
+          }
+        ],
+        "id": "new_health_issues"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "nl": "De laatste back-up is !{{minder|meer}} dan een aantal uur geleden gemaakt",
+          "en": "The latest backup was created !{{less|more}} than a number of hours ago",
+          "de": "Die letzte Sicherung wurde !{{vor weniger|vor mehr}} als einer Anzahl Stunden erstellt",
+          "fr": "La dernière sauvegarde a été créée il y a !{{moins|plus}} d’un certain nombre d’heures"
+        },
+        "titleFormatted": {
+          "nl": "De laatste back-up is !{{minder|meer}} dan [[hours]] uur geleden gemaakt",
+          "en": "The latest backup was created !{{less|more}} than [[hours]] hours ago",
+          "de": "Die letzte Sicherung wurde !{{vor weniger|vor mehr}} als [[hours]] Stunden erstellt",
+          "fr": "La dernière sauvegarde a été créée il y a !{{moins|plus}} de [[hours]] heures"
+        },
+        "args": [
+          {
+            "name": "hours",
+            "type": "number",
+            "min": 1,
+            "max": 8760,
+            "step": 1,
+            "title": {
+              "nl": "Aantal uur",
+              "en": "Number of hours",
+              "de": "Anzahl Stunden",
+              "fr": "Nombre d’heures"
+            }
+          }
+        ],
+        "id": "backup_is_recent"
+      },
+      {
+        "title": {
+          "nl": "Flow Manager !{{heeft|heeft geen}} fouten of waarschuwingen",
+          "en": "Flow Manager !{{has|has no}} errors or warnings",
+          "de": "Flow Manager !{{hat|hat keine}} Fehler oder Warnungen",
+          "fr": "Flow Manager !{{a|n’a pas}} d’erreurs ou d’avertissements"
+        },
+        "id": "has_health_issues"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "nl": "Maak een Flow Manager-back-up",
+          "en": "Create a Flow Manager backup",
+          "de": "Flow Manager-Sicherung erstellen",
+          "fr": "Créer une sauvegarde Flow Manager"
+        },
+        "id": "create_backup"
+      },
+      {
+        "title": {
+          "nl": "Controleer alle Flows op fouten en verbeterpunten",
+          "en": "Check all Flows for errors and improvement suggestions",
+          "de": "Alle Flows auf Fehler und Verbesserungsvorschläge prüfen",
+          "fr": "Vérifier les erreurs et suggestions d’amélioration de tous les Flows"
+        },
+        "id": "run_health_check"
+      },
+      {
+        "title": {
+          "nl": "Synchroniseer de Flows nu",
+          "en": "Synchronize Flows now",
+          "de": "Flows jetzt synchronisieren",
+          "fr": "Synchroniser les Flows maintenant"
+        },
+        "id": "sync_flows"
+      }
+    ]
   }
 }

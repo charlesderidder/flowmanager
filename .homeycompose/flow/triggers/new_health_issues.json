@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Flow Manager vond nieuwe fouten of waarschuwingen",
+    "en": "Flow Manager found new errors or warnings",
+    "de": "Flow Manager hat neue Fehler oder Warnungen gefunden",
+    "fr": "Flow Manager a trouvé de nouvelles erreurs ou avertissements"
+  },
+  "tokens": [
+    {
+      "name": "count",
+      "type": "number",
+      "title": {"nl": "Aantal", "en": "Count", "de": "Anzahl", "fr": "Nombre"},
+      "example": 2
+    }
+  ]
+}

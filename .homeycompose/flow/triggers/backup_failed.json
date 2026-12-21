@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Eén of meer doelen van een Flow Manager-back-up zijn mislukt",
+    "en": "One or more Flow Manager backup destinations failed",
+    "de": "Mindestens ein Ziel der Flow Manager-Sicherung ist fehlgeschlagen",
+    "fr": "Une ou plusieurs destinations de sauvegarde Flow Manager ont échoué"
+  },
+  "tokens": [
+    {
+      "name": "message",
+      "type": "string",
+      "title": {"nl": "Foutmelding", "en": "Error", "de": "Fehler", "fr": "Erreur"},
+      "example": {"nl": "NAS niet bereikbaar", "en": "NAS unavailable", "de": "NAS nicht erreichbar", "fr": "NAS indisponible"}
+    }
+  ]
+}

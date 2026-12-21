@@ -1,3 +1,23 @@
 <!doctype html>
-<html lang="nl" data-native="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Flow Manager</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="/homey.js" data-origin="settings"></script></head>
-<body><div id="shell"><aside><div class="brand"><img src="favicon.svg" alt=""><div><strong>Flow Manager</strong><small id="brand-subtitle">Huisautomatisering</small></div></div><nav id="nav" aria-label="Navigation"></nav><div class="aside-foot"><span class="dot" id="status-dot"></span><span id="status-label">Homey</span><small>v1.1.1</small></div></aside><main><header><div><div class="eyebrow">HOMEY / FLOW MANAGER</div><h1 id="heading">Dashboard</h1></div><div class="header-actions"><select id="lang" aria-label="Language"><option value="nl">NL</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option></select><button id="refresh" class="secondary">↻</button></div></header><div id="toast" role="status" aria-live="polite"></div><div id="content"><p>Laden…</p></div></main></div><dialog id="dialog"><div id="modal"></div></dialog></body></html>
+<html lang="nl" data-native="1">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light dark">
+ <title>Flow Manager</title>
+ <link rel="icon" href="favicon.svg">
+ <link rel="stylesheet" href="style.css">
+ <script>function onHomeyReady(Homey){window.__flowManagerHomey=Homey;Homey.ready();if(window.__startFlowManager)window.__startFlowManager(Homey);}</script>
+ <script defer src="/homey.js" data-origin="settings"></script>
+ <script defer src="app.js"></script>
+</head>
+<body>
+ <main class="native">
+  <header class="native-header">
+   <div class="brand native-brand"><img src="favicon.svg" alt=""><div><strong>Flow Manager</strong><small>Webdashboard</small></div></div>
+   <div><div class="eyebrow">FLOW MANAGER</div><h1 id="title">Webdashboard</h1><p id="subtitle" class="muted">Laden…</p></div>
+  </header>
+  <div id="content"><p class="muted">Verbinding maken…</p></div>
+ </main>
+</body>
+</html>

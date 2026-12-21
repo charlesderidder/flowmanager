@@ -1,0 +1,24 @@
+{
+  "title": {
+    "nl": "De laatste back-up is !{{minder|meer}} dan een aantal uur geleden gemaakt",
+    "en": "The latest backup was created !{{less|more}} than a number of hours ago",
+    "de": "Die letzte Sicherung wurde !{{vor weniger|vor mehr}} als einer Anzahl Stunden erstellt",
+    "fr": "La dernière sauvegarde a été créée il y a !{{moins|plus}} d’un certain nombre d’heures"
+  },
+  "titleFormatted": {
+    "nl": "De laatste back-up is !{{minder|meer}} dan [[hours]] uur geleden gemaakt",
+    "en": "The latest backup was created !{{less|more}} than [[hours]] hours ago",
+    "de": "Die letzte Sicherung wurde !{{vor weniger|vor mehr}} als [[hours]] Stunden erstellt",
+    "fr": "La dernière sauvegarde a été créée il y a !{{moins|plus}} de [[hours]] heures"
+  },
+  "args": [
+    {
+      "name": "hours",
+      "type": "number",
+      "min": 1,
+      "max": 8760,
+      "step": 1,
+      "title": {"nl": "Aantal uur", "en": "Number of hours", "de": "Anzahl Stunden", "fr": "Nombre d’heures"}
+    }
+  ]
+}

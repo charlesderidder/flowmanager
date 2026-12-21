@@ -22,5 +22,11 @@
     "nl": "Beveiligingsupdate: kwetsbare oude URL-parser vervangen; Homey-SDK en socketprotocollen behouden. Vereist Homey 12.9.0 of nieuwer.",
     "de": "Sicherheitsupdate: verwundbaren URL-Parser ersetzt; Homey-SDK und Socket-Protokolle beibehalten. Erfordert Homey ab 12.9.0.",
     "fr": "Mise à jour de sécurité : remplacement de l’ancien analyseur URL vulnérable, conservation du SDK et des protocoles socket. Homey 12.9.0 minimum."
+  },
+  "1.1.2": {
+    "en": "Find Flow issues, review optimization suggestions and restore backups with safer migration checks.",
+    "nl": "Spoor Flow-problemen op, bekijk optimalisatiesuggesties en herstel back-ups met veiligere migratiecontroles.",
+    "de": "Erkennen Sie Flow-Probleme, prüfen Sie Optimierungsvorschläge und stellen Sie Sicherungen mit sichereren Migrationsprüfungen wieder her.",
+    "fr": "Repérez les problèmes de Flow, consultez des pistes d’optimisation et restaurez les sauvegardes avec des vérifications de migration renforcées."
   }
 }

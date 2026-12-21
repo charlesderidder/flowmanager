@@ -27,12 +27,13 @@ homey app install
 
 ## 2. Openen en webserver
 
-Homey → Apps → Flow Manager → Instellingen. Dit dashboard gebruikt de beveiligde Homey API.
-Ga naar Instellingen in het dashboard:
-- Schakel Webserver inschakelen in.
-- Poort 8088 (of een andere vrije poort).
-- Kies gebruikersnaam en wachtwoord (minimaal 12 tekens). Sla op.
-- Open `http://<LAN-IP-van-Homey>:8088`. Gebruik voor SHS het LAN-IP van de LXC / VM / host. Geen aanhalingstekens of hoekhaken invullen.
+Homey → Apps → Flow Manager → Instellingen. Dit popupvenster is uitsluitend de veilige bootstrap en opener van de webserver.
+Stel de webserver bij eerste gebruik hier in:
+- Kies poort 8088 (of een andere vrije poort).
+- Kies gebruikersnaam en wachtwoord (minimaal 12 tekens) of expliciet LAN zonder login.
+- Klik `Webserver starten`.
+- Klik `Webdashboard openen` of open `http://<LAN-IP-van-Homey>:8088`. Gebruik voor SHS het LAN-IP van de LXC / VM / host. Geen aanhalingstekens of hoekhaken invullen.
+- Alle Flow Manager-instellingen en beheerfuncties bevinden zich daarna in het webdashboard, inclusief verdere configuratie van de webserver.
 - Geen toegang? Controleer de actieve status, poortconflict en lokale firewall. Als SHS in Docker bridge mode draait, moet de gekozen app-poort naar de host beschikbaar zijn; met host networking is dat meestal eenvoudiger. Wijzig de SHS containerconfig alleen als de bestaande Homey-installatie dat ondersteunt. Native Homey-instellingen blijven beschikbaar.
 - Geen portforwarding, WAN of onbeveiligde externe toegang. HTTP Basic is niet versleuteld over HTTP; gebruik een vertrouwd gescheiden LAN. Een lokale reverse proxy kan TLS bieden, maar de app accepteert standaard alleen LAN-IP-hostheaders; configureer de upstream Host-header op het Homey LAN-IP. Gebruik bij voorkeur de Homey-authenticated dashboard voor externe toegang via Homey.
 - LAN zonder login is optioneel en geeft alle bereikbare vertrouwde LAN-clients toegang tot Flow Manager inclusief wijzigingen.
@@ -44,6 +45,7 @@ Ga in Flow Manager naar Instellingen → NAS (WebDAV):
 - URL: `https://<NAS-IP-of-certificaatnaam>:5006/<gedeeldemap>/`
 - Geef de gebruikersnaam en het wachtwoord op. Het pad moet al bestaan.
 - Zorg voor een geldig certificaat en bereikbaarheid vanaf jouw Homey / LXC. Bij een certificaatfout: gebruik de naam uit het certificaat of een vertrouwde CA. Schakel TLS-verificatie niet uit.
+- Klik `Verbinden en mappen laden` om via WebDAV de beschikbare submappen te bekijken en selecteer de gewenste schrijfmap.
 - Voor een externe WebDAV-server is een tweede onafhankelijke bestemming beschikbaar.
 - Lokale en externe back-ups kunnen tegelijk actief zijn. Stel een interval in uren of een dagelijkse/wekelijkse planning met tijdzone in en klik Nu back-up maken om alle bestemmingen te testen. Het resultaat wordt per bestemming weergegeven. Lokale back-ups worden automatisch beperkt; configureer remote lifecycle- of retentionbeleid zelf. Remote kopieën worden niet automatisch verwijderd.
 - De app verstuurt draagbare, niet met een wachtwoord versleutelde ZIP-bestanden via HTTPS. Bescherm de opslag en toegangsgegevens op je NAS. Gebruik geen HTTP tenzij het netwerk bewust vertrouwd en gescheiden is.
@@ -55,8 +57,9 @@ Ga in Flow Manager naar Instellingen → NAS (WebDAV):
 - Flowkaarten zoeken: zoek op kaart, argument, ID of bekende apparaatnaam; desgewenst ook in oudere versies.
 - Maak via Back-ups een ZIP van alle actuele Standard en Advanced Flows. De gewone geplande of handmatige archiefback-up bevat bovendien alle historie en verwijderde flows.
 - Open Migratie → Importeren, selecteer een JSON of ZIP en klik Voorbeeld en controle. Kies alle herstellen, nieuwe flows, overschrijven of alleen historie importeren.
-- Ontbrekende apparaten moeten eerst in Homey zijn toegevoegd. Koppel in de wizard oude apparaat-ID's aan bestaande doelapparaten, controleer voorgestelde koppelingen zelf en herhaal de controle. Bij ontbrekende of onbekende herkende verwijzingen, of een niet-beschikbare apparateninventaris, blokkeert Flow Manager de gehele live import.
+- Ontbrekende apparaten moeten bij voorkeur eerst in Homey worden toegevoegd. Koppel oude apparaat-ID's aan bestaande doelapparaten en herhaal de controle. Zonder expliciet gedeeltelijk herstel blokkeert Flow Manager een import met ontbrekende of onbekende herkende verwijzingen.
 - Bevestig het herstel pas als de controle slaagt. Onbekende verwijzingen die alleen in scripts of vrije tekst van apps zijn verstopt kunnen niet gegarandeerd worden gedetecteerd. Controleer deze handmatig. Installeer benodigde apps en maak benodigde variabelen en mappen aan.
+- Als apparaten niet meer bestaan, kun je bij Herstellen expliciet `Ontbrekende apparaatkaarten verwijderen bij herstel` kiezen. De overige Flow blijft uitgeschakeld en alle overgeslagen kaarten worden vóór bevestiging getoond. Controleer en test de gereconstrueerde Flow altijd voordat je haar inschakelt.
 - Alle herstellen overschrijft passende bestaande IDs en maakt ontbrekende flows aan, zonder andere doelflows te verwijderen. Herkende onderlinge verwijzingen worden bijgewerkt zodra Homey nieuwe IDs toewijst. Cyclusproblemen worden vooraf geblokkeerd.
 - Nieuwe en herstelde flows blijven uit. Overschrijven bewaart eerst de actuele versie als favoriet. Verwijderde flows worden standaard overgeslagen bij volledige archiefrestore; kies expliciet om ze mee te nemen.
 - Bij een netwerk/API-fout kan een deel al hersteld zijn; controleer de resultaten en Homey vóór een nieuwe poging. Controleer en test alle kaarten voor je de flows inschakelt.
@@ -66,4 +69,5 @@ Ga in Flow Manager naar Instellingen → NAS (WebDAV):
 
 Het manifest, SDK 3, iconen, NL/EN/DE/FR, changelog, README, GitHub CI/issue templates en GPL-3.0 licentie zijn aanwezig. Maak een eigen GitHub-repository (bijv. flow-manager), publiceer de broncode, voeg de echte `source`, `bugs.url` en supportgegevens toe aan .homeycompose/app.json, en laat Homey CLI het app.json genereren. Draai `homey app validate`, test op beide platforms en lever in via `homey app publish` pas nadat de App Store-eisen en nieuwe permissions zijn gecontroleerd. De app is niet gepubliceerd en de originele app blijft apart werken.
 
-Draai ook `npm audit --omit=dev` en `npm outdated --all`. Een actuele officiële SDK garandeert niet dat al zijn indirecte modules up-to-date zijn. Zie SECURITY.md voor de lokale vervanging van de kwetsbare URL-parser. Laat de map vendor en de lockfile intact; deze zijn nodig bij npm ci.
+Draai ook `npm audit` en `npm outdated --all`. Een actuele officiële SDK garandeert niet dat al zijn indirecte modules up-to-date zijn. De lockfile en overrides pinnen compatibele beveiligingsfixes voor zowel runtime- als ontwikkelafhankelijkheden. Zie SECURITY.md voor de lokale vervanging van de kwetsbare URL-parser. Laat de map vendor en de lockfile intact; deze zijn nodig bij npm ci.
+npm install -g homey@latest.

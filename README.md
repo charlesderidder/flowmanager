@@ -1,4 +1,4 @@
-# Flow Manager 1.1.1
+# Flow Manager 1.1.2
 
 A local, independent Homey app for managing Standard Flows and Advanced Flows. In-app Homey-authenticated dashboard plus a standalone configurable HTTP web server. Intended for Homey Pro and Homey Self-Hosted Server (SDK 3, local, firmware >=12.9.0, Node.js 22+). **Live Homey certification/testing is still required.**
 
@@ -6,13 +6,13 @@ A local, independent Homey app for managing Standard Flows and Advanced Flows. I
 
 - Automatic discovery by ID and initial snapshots; realtime events and periodic reconciliation.
 - Version history, metadata, card-by-card comparison, exact encoded storage per record and total history archive bytes. Favorite and latest revisions are protected; deletion history stays in the trash.
-- Standard and Advanced Flow JSON downloads, archive export (JSON/ZIP), import preview, merge historical archives, duplicate, restore deleted Flow as new, or overwrite an existing selected Flow. Imported/restored Flows stay disabled. Existing versions are pinned before overwrite.
+- Standard and Advanced Flow JSON downloads, archive export (JSON/ZIP), import preview, merge historical archives, duplicate, restore deleted Flow as new, or overwrite an existing selected Flow. Partial restore can explicitly omit cards that reference devices which no longer exist. Imported/restored Flows stay disabled and existing versions are pinned before overwrite.
 - Automatic structural error analysis: recognized missing Flow, app, device, variable, folder and card dependencies, broken Flows when Homey reports them, dangling links and likely unreachable Advanced Flow cards.
 - Optimization recommendations for duplicate actions, conditions and Flow definitions and cyclic references; no automatic rewriting of Flows. This is static analysis, not a complete runtime execution log.
 - Search current or historical Flow cards by ID, title, arguments or known device name.
 - Migration wizard with device/variable/Flow/folder mapping, suggested matches by unique name and driver, fresh mandatory preflight, explicit confirmation and disabled restoration. Missing or unknown recognized references block all live import operations; device inventory must be available. Opaque references in scripts or third-party free-text fields cannot be guaranteed.
-- One-click backup of all current standard and advanced Flows; complete archive with revision history and trash; bulk restore with per-Flow results, activity log, Homey notifications, configurable retention, sync and automatic backup intervals or daily/weekly schedules.
-- Local encrypted backups and two independent WebDAV destinations (e.g. Synology and remote server), manual download/restore from known locations.
+- One-click backup of all current standard and advanced Flows; complete archive with revision history and trash; bulk restore with per-Flow results, activity log, Homey notifications, configurable retention, sync and automatic backup intervals or daily/weekly schedules. Failed scheduled backups and newly discovered health issues produce deduplicated notifications.
+- Local encrypted backups and two independent WebDAV destinations (e.g. Synology and remote server), folder discovery for subfolder selection, and manual download/restore from known locations.
 - Dutch, English, German and French UI, no telemetry or remote UI dependencies, separate App ID.
 - Authenticated native Homey app API and local REST interface.
 
@@ -20,7 +20,7 @@ A local, independent Homey app for managing Standard Flows and Advanced Flows. I
 
 See [INSTALLATIE.md](INSTALLATIE.md) for PowerShell, Homey Pro/SHS, NAS and security. See [API.md](API.md) for examples. See [TESTING.md](TESTING.md) for verification and remaining live checks.
 
-Open Homey → Apps → Flow Manager → Settings. This opens a fully functional dashboard over Homey's authenticated API even before enabling the standalone server. Enable the web server and choose username and password (minimum 12 characters). The default port is 8088. Browse to http://HOMEY-IP:8088 on your trusted LAN. If an app container reports an internal IP, use the IP of the host running Homey instead.
+Open Homey → Apps → Flow Manager → Settings. This Homey popup is only the secure bootstrap and launcher for the standalone server. Configure the initial port/login and start the server there. Once running, click **Open web dashboard**: all Flow Manager management and settings are available in the built-in web server. The default port is 8088. Browse to http://HOMEY-IP:8088 on your trusted LAN. If an app container reports an internal IP, use the IP of the host running Homey instead.
 
 ## Storage and safety
 
@@ -30,7 +30,7 @@ Full current backup includes each live Flow and safe device-matching metadata. S
 
 ## Dependencies
 
-The only external direct runtime npm dependency is the official `homey-api` 3.21.3. A small independently implemented local compatibility package (`flow-manager-uri-compat` 1.0.0, included as an npm tarball and readable source) replaces legacy `parseuri@0.0.6` specifically under Socket.IO 2.5.0 and Engine.IO 3.5.6. It uses bounded string operations and Node's native URL validation instead of the vulnerable regular expression; the official SDK and transport protocol versions are unchanged. `npm audit --omit=dev` detects no known runtime dependency vulnerabilities after the replacement. This is a local mitigation, not an official Athom upstream patch. See SECURITY.md and TESTING.md.
+The only external direct runtime npm dependency is the official `homey-api` 3.21.3. A small independently implemented local compatibility package (`flow-manager-uri-compat` 1.0.0, included as an npm tarball and readable source) replaces legacy `parseuri@0.0.6` specifically under Socket.IO 2.5.0 and Engine.IO 3.5.6. It uses bounded string operations and Node's native URL validation instead of the vulnerable regular expression; the official SDK and transport protocol versions are unchanged. Security overrides pin compatible fixed versions of development-tool transitive dependencies such as `got`, `sharp`, `tmp` and `uuid`. A full `npm audit` reports no known vulnerabilities. See SECURITY.md and TESTING.md.
 
 No Express, Multer, remote CDN or telemetry. The lockfile fixes reproducible versions; GitHub CI fails on moderate or higher advisories; Dependabot checks weekly. On upstream updates, retest whether the override can be removed.
 

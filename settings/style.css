@@ -3,3 +3,4 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#162326;--card:#1d2e31;--text:#e5f0ef;--muted:#a3b8b8;--line:#35494b;--primary:#168e82;--primary2:#74d7c7;--tint:#254440;--shadow:none}button:hover{background:#14796e}.notice.warn{background:#503b1a;color:#ffdea0}.notice.error{background:#4b282c;color:#ffd2d2}}
 
 [hidden]{display:none!important}
+.native{max-width:720px;min-height:100vh;margin:0 auto;padding:30px clamp(16px,4vw,42px)}.native-header{display:grid;gap:22px;margin-bottom:22px}.native-brand{padding:0;color:var(--text)}.native-brand strong,.native-brand small{color:var(--text)}.native .card.stack{padding:22px}.native .row h2{margin:0}.native button{min-height:40px}.native .stack>.notice{margin:0}

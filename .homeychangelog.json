@@ -1,0 +1,26 @@
+{
+  "1.0.0": {
+    "en": "Local dashboard, automatic Flow history, favorites, storage limits, backup and restore, and WebDAV destinations.",
+    "nl": "Lokaal dashboard, automatische flowhistorie, favorieten, opslaglimieten, back-up en herstel en WebDAV-bestemmingen.",
+    "de": "Lokales Dashboard, automatischer Flow-Verlauf, Favoriten, Speicherlimits, Sicherung und Wiederherstellung sowie WebDAV-Ziele.",
+    "fr": "Tableau de bord local, historique automatique, favoris, limites de stockage, sauvegarde et restauration, destinations WebDAV."
+  },
+  "1.0.1": {
+    "en": "Added German and French translations for the dashboard, settings and Homey notifications.",
+    "nl": "Duitse en Franse vertalingen toegevoegd aan het dashboard, instellingen en Homey-meldingen.",
+    "de": "Deutsche und französische Übersetzungen für Dashboard, Einstellungen und Homey-Benachrichtigungen hinzugefügt.",
+    "fr": "Ajout des traductions allemande et française du tableau de bord, des paramètres et des notifications Homey."
+  },
+  "1.1.0": {
+    "en": "Automatic structural diagnostics, optimization suggestions, Flow-card search, full live backup and strict migration preflight with device ID mapping.",
+    "nl": "Automatische foutanalyse, optimalisatievoorstellen, zoeken in flowkaarten, volledige actuele back-up en strikte migratiecontrole met apparaatkoppelingen.",
+    "de": "Automatische Fehleranalyse, Optimierungsvorschläge, Suche in Flow-Karten, vollständige Sicherung und strikte Migrationsprüfung mit Gerätezuordnung.",
+    "fr": "Diagnostic automatique, suggestions d’optimisation, recherche dans les cartes, sauvegarde complète et contrôle préalable strict avec association des appareils."
+  },
+  "1.1.1": {
+    "en": "Security update: replaced the vulnerable legacy URL parser; preserved Homey SDK and socket protocols. Requires Homey 12.9.0 or later.",
+    "nl": "Beveiligingsupdate: kwetsbare oude URL-parser vervangen; Homey-SDK en socketprotocollen behouden. Vereist Homey 12.9.0 of nieuwer.",
+    "de": "Sicherheitsupdate: verwundbaren URL-Parser ersetzt; Homey-SDK und Socket-Protokolle beibehalten. Erfordert Homey ab 12.9.0.",
+    "fr": "Mise à jour de sécurité : remplacement de l’ancien analyseur URL vulnérable, conservation du SDK et des protocoles socket. Homey 12.9.0 minimum."
+  }
+}

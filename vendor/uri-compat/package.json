@@ -1,0 +1,9 @@
+{
+  "name": "flow-manager-uri-compat",
+  "version": "1.0.0",
+  "description": "Bounded, CommonJS URI compatibility adapter for legacy Homey Socket.IO and Engine.IO clients",
+  "license": "MIT",
+  "main": "index.cjs",
+  "files": ["index.cjs", "LICENSE"],
+  "engines": {"node": ">=22"}
+}

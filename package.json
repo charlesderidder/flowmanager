@@ -1,0 +1,30 @@
+{
+  "name": "dev.charlesderidder.flowmanager",
+  "version": "1.1.1",
+  "description": "Local flow version management for Homey",
+  "main": "app.js",
+  "license": "GPL-3.0-only",
+  "author": "Charles de Ridder",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js",
+    "validate": "homey app validate",
+    "audit": "npm audit --omit=dev --audit-level=moderate",
+    "outdated": "npm outdated --all"
+  },
+  "dependencies": {
+    "homey-api": "3.21.3",
+    "parseuri": "file:vendor/flow-manager-uri-compat-1.0.0.tgz"
+  },
+  "overrides": {
+    "socket.io-client@2.5.0": {
+      "parseuri": "$parseuri"
+    },
+    "engine.io-client@3.5.6": {
+      "parseuri": "$parseuri"
+    }
+  }
+}

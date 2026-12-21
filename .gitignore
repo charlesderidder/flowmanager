@@ -1,0 +1,9 @@
+node_modules/
+.homeybuild/
+env.json
+*.enc
+*.tmp
+coverage/
+.DS_Store
+.git-manager.cfg
+gitmanager.bat

@@ -1,0 +1,54 @@
+{
+  "id": "dev.charlesderidder.flowmanager",
+  "version": "1.1.1",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Flow Manager",
+    "nl": "Flow Manager",
+    "de": "Flow Manager",
+    "fr": "Flow Manager"
+  },
+  "description": {
+    "en": "Back up, compare and restore your Flows and Advanced Flows.",
+    "nl": "Bewaar, vergelijk en herstel je Flows en Advanced Flows.",
+    "de": "Sichern, vergleichen und wiederherstellen Ihrer Flows und Advanced Flows.",
+    "fr": "Sauvegardez, comparez et restaurez vos Flows et Advanced Flows."
+  },
+  "category": [
+    "tools"
+  ],
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#0b766e",
+  "author": {
+    "name": "Charles de Ridder"
+  },
+  "images": {
+    "large": "/assets/images/large.png",
+    "small": "/assets/images/small.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "api": {
+    "status": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "configure": {
+      "method": "POST",
+      "path": "/configure"
+    },
+    "overview": {
+      "method": "GET",
+      "path": "/overview"
+    },
+    "dispatch": {
+      "method": "POST",
+      "path": "/manage"
+    }
+  }
+}

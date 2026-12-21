@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a Flow Manager issue
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Homey platform
+      options: [Homey Pro, Homey Self-Hosted Server]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App and Homey version
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostic messages (never attach credentials or raw Flow exports)

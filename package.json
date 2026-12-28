@@ -32,6 +32,6 @@
     }
   },
   "devDependencies": {
-    "homey": "^4.6.6"
+    "homey": "^4.8.0"
   }
 }
